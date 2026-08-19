@@ -37,6 +37,7 @@ const CommentStreams = ( function () {
 				newestStreamsOnTop: config.newestStreamsOnTop,
 				initiallyCollapsed: config.initiallyCollapsed,
 				enableVoting: config.enableVoting,
+				enableVisualEditor: config.enableVisualEditor,
 				enableWatchlist: config.enableWatchlist,
 				targetComment: null,
 				historyHandler: config.historyHandler,
