@@ -120,6 +120,17 @@ module.exports = ( function () {
 		} );
 	};
 
+	/**
+	 * Whether the body field should be handed over to VisualEditor. Requires
+	 * both that VEForAll is installed and that it has not been switched off
+	 * with $wgCommentStreamsEnableVisualEditor.
+	 *
+	 * @return {boolean}
+	 */
+	Block.prototype.useVisualEditor = function () {
+		return !!this.env.enableVisualEditor && !!$.fn.applyVisualEditor;
+	};
+
 	Block.prototype.createEditBox = function ( isStream ) {
 		this.$editBox = $( '<div>' )
 			.addClass( 'cs-edit-box' );
@@ -136,8 +147,7 @@ module.exports = ( function () {
 			this.$editBox.addClass( 'cs-reply-edit-box' );
 		}
 
-		if ( $.fn.applyVisualEditor ) {
-			// VEForAll is installed.
+		if ( this.useVisualEditor() ) {
 			this.$editBox.addClass( 've-area-wrapper' );
 		}
 
@@ -185,8 +195,7 @@ module.exports = ( function () {
 			.hide()
 			.slideDown();
 
-		if ( $.fn.applyVisualEditor ) {
-			// VEForAll is installed.
+		if ( this.useVisualEditor() ) {
 			this.$bodyField.applyVisualEditor();
 		}
 

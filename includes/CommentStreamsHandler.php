@@ -324,6 +324,9 @@ class CommentStreamsHandler {
 		}
 		$historyHandler = $this->commentStreamsStore->getHistoryHandler();
 
+		$enableVisualEditor = $config->get( 'CommentStreamsEnableVisualEditor' )
+			&& ExtensionRegistry::getInstance()->isLoaded( 'VEForAll' );
+
 		$commentStreamsParams = [
 			'canComment' => $canComment,
 			'moderatorEdit' => $this->permissionManager->userHasRight( $output->getUser(), 'cs-moderator-edit' ),
@@ -335,6 +338,7 @@ class CommentStreamsHandler {
 			'newestStreamsOnTop' => $config->get( 'CommentStreamsNewestStreamsOnTop' ) ? 1 : 0,
 			'initiallyCollapsed' => $initiallyCollapsed,
 			'enableVoting' => $config->get( 'CommentStreamsEnableVoting' ) ? 1 : 0,
+			'enableVisualEditor' => $enableVisualEditor ? 1 : 0,
 			'enableWatchlist' => $this->notifier->isLoaded() ? 1 : 0,
 			'comments' => $comments,
 			'historyHandler' => $historyHandler ? json_encode( $historyHandler ) : null,
@@ -343,7 +347,7 @@ class CommentStreamsHandler {
 		];
 		$output->addJsConfigVars( 'CommentStreams', $commentStreamsParams );
 		$output->addModules( 'ext.CommentStreams' );
-		if ( ExtensionRegistry::getInstance()->isLoaded( 'VEForAll' ) ) {
+		if ( $enableVisualEditor ) {
 			$output->addModules( 'ext.veforall.main' );
 		}
 	}
