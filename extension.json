@@ -376,6 +376,9 @@
 		"CommentStreamsEnableVoting": {
 			"value": false
 		},
+		"CommentStreamsEnableVisualEditor": {
+			"value": true
+		},
 		"CommentStreamsInitiallyCollapsedNamespaces": {
 			"value": []
 		},

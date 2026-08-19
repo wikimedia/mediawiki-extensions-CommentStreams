@@ -148,8 +148,7 @@ module.exports = ( function () {
 
 		this.block.$bodyField.trigger( 'focus' );
 
-		if ( $.fn.applyVisualEditor ) {
-		// VEForAll is installed.
+		if ( this.block.useVisualEditor() ) {
 			this.block.$bodyField.applyVisualEditor();
 		}
 	};
@@ -917,8 +916,7 @@ module.exports = ( function () {
 						} else {
 							self.block.$bodyField.trigger( 'focus' );
 						}
-						if ( $.fn.applyVisualEditor ) {
-							// VEForAll is installed.
+						if ( self.block.useVisualEditor() ) {
 							self.block.$bodyField.applyVisualEditor();
 						}
 
@@ -978,8 +976,7 @@ module.exports = ( function () {
 						} else {
 							self.block.$bodyField.trigger( 'focus' );
 						}
-						if ( $.fn.applyVisualEditor ) {
-							// VEForAll is installed.
+						if ( self.block.useVisualEditor() ) {
 							self.block.$bodyField.applyVisualEditor();
 						}
 
