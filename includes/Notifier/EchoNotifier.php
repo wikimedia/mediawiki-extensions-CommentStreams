@@ -30,6 +30,9 @@ use MediaWiki\Extension\CommentStreams\Reply;
 use MediaWiki\Extension\Notifications\Model\Event;
 use MediaWiki\Extension\Notifications\UserLocator;
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Notification\NotificationService;
+use MediaWiki\Notification\RecipientSet;
+use MediaWiki\Notification\Types\WikiNotification;
 use MediaWiki\Page\PageProps;
 use MediaWiki\Page\WikiPage;
 use MediaWiki\Registration\ExtensionRegistry;
@@ -48,15 +51,23 @@ class EchoNotifier implements NotifierInterface {
 	private $serializer;
 
 	/**
+	 * @var NotificationService
+	 */
+	private $notificationService;
+
+	/**
 	 * @param PageProps $pageProps
 	 * @param CommentSerializer $serializer
+	 * @param NotificationService $notificationService
 	 */
 	public function __construct(
 		PageProps $pageProps,
-		CommentSerializer $serializer
+		CommentSerializer $serializer,
+		NotificationService $notificationService
 	) {
 		$this->pageProps = $pageProps;
 		$this->serializer = $serializer;
+		$this->notificationService = $notificationService;
 	}
 
 	/**
@@ -101,12 +112,17 @@ class EchoNotifier implements NotifierInterface {
 			'comment_wikitext' => $this->serializer->getWikitext( $comment ),
 		];
 
-		Event::create( [
-			'type' => 'commentstreams-comment-on-watched-page',
-			'title' => $associatedPage->getTitle(),
-			'extra' => $extra,
-			'agent' => $user
-		] );
+		$this->notificationService->notify(
+			new WikiNotification(
+				'commentstreams-comment-on-watched-page',
+				$associatedPage->getTitle(),
+				$user,
+				$extra
+			),
+			// The actual recipients (page watchers) are resolved by Echo via the
+			// notification type's own user-locators config.
+			new RecipientSet( [] )
+		);
 	}
 
 	/**
@@ -144,18 +160,26 @@ class EchoNotifier implements NotifierInterface {
 			'comment_wikitext' => $this->serializer->getWikitext( $reply ),
 		];
 
-		Event::create( [
-			'type' => 'commentstreams-reply-on-watched-page',
-			'title' => $associatedPage->getTitle(),
-			'extra' => $extra,
-			'agent' => $user
-		] );
-		Event::create( [
-			'type' => 'commentstreams-reply-to-watched-comment',
-			'title' => $associatedPage->getTitle(),
-			'extra' => $extra,
-			'agent' => $user
-		] );
+		// The actual recipients are resolved by Echo via each notification type's own
+		// user-locators/user-filters config.
+		$this->notificationService->notify(
+			new WikiNotification(
+				'commentstreams-reply-on-watched-page',
+				$associatedPage->getTitle(),
+				$user,
+				$extra
+			),
+			new RecipientSet( [] )
+		);
+		$this->notificationService->notify(
+			new WikiNotification(
+				'commentstreams-reply-to-watched-comment',
+				$associatedPage->getTitle(),
+				$user,
+				$extra
+			),
+			new RecipientSet( [] )
+		);
 	}
 
 	/**
