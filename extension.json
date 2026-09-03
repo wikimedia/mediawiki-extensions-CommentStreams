@@ -54,7 +54,7 @@
 			"Notifier": {
 				"echo": {
 					"class": "MediaWiki\\Extension\\CommentStreams\\Notifier\\EchoNotifier",
-					"services": [ "PageProps", "CommentStreamsSerializer" ]
+					"services": [ "PageProps", "CommentStreamsSerializer", "NotificationService" ]
 				},
 				"notify-me": {
 					"class": "MediaWiki\\Extension\\CommentStreams\\Notifier\\NotifyMeNotifier",
