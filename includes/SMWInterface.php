@@ -22,13 +22,13 @@
 namespace MediaWiki\Extension\CommentStreams;
 
 use JobQueueGroup;
+use JobSpecification;
 use MediaWiki\Config\ServiceOptions;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Title\Title;
 use MediaWiki\User\UserIdentity;
 use SMW\DIProperty;
 use SMW\DIWikiPage;
-use SMW\MediaWiki\Jobs\UpdateJob;
 use SMW\PropertyRegistry;
 use SMW\StoreFactory;
 use SMWDataItem;
@@ -83,8 +83,7 @@ class SMWInterface {
 		if ( !$this->isLoaded ) {
 			return;
 		}
-		$job = new UpdateJob( $title, [] );
-		$this->jobQueueGroup->push( $job );
+		$this->jobQueueGroup->push( new JobSpecification( 'smw.update', [], [ 'removeDuplicates' => true ], $title ) );
 	}
 
 	/**
