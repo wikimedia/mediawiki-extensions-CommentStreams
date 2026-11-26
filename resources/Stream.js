@@ -180,6 +180,8 @@ module.exports = ( function () {
 		if ( commentData.parentid === undefined ) {
 			const $title = $( '<div>' )
 				.addClass( 'cs-comment-title' )
+				.attr( 'role', 'heading' )
+				.attr( 'aria-level', '2' )
 				.text( commentData.commenttitle );
 			$centerDiv.append( $title );
 		}
