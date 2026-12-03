@@ -1,8 +1,12 @@
 {
 	"@metadata": {
 		"authors": [
-			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
+			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ",
+			"Srf123"
 		]
 	},
-	"commentstreams-buttontooltip-delete": "ಅಳಿಸು"
+	"commentstreams-author-anonymous": "ಅನಾಮಧೇಯ",
+	"commentstreams-buttontooltip-delete": "ಅಳಿಸು",
+	"commentstreams-dialog-buttontext-yes": "ಹೌದು",
+	"commentstreams-dialog-buttontext-no": "ಇಲ್ಲ"
 }
