@@ -335,7 +335,7 @@
 		"LoadExtensionSchemaUpdates": "noservice",
 		"BeforeCreateEchoEvent": "MediaWiki\\Extension\\CommentStreams\\Notifier\\EchoNotifier::onBeforeCreateEchoEvent",
 		"SMW::Property::initProperties": "smw",
-		"SMWStore::updateDataBefore": "smw",
+		"SMW::Store::BeforeDataUpdateComplete": "smw",
 		"SMW::Settings::BeforeInitializationComplete": "smw",
 		"MediaWikiServices": "talkPageStore",
 		"BSUsageTrackerRegisterCollectors": "registerUsageTracker",

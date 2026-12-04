@@ -71,7 +71,7 @@ class SMWHooks {
 	}
 
 	/**
-	 * Implements Semantic MediaWiki SMWStore::updateDataBefore callback.
+	 * Implements Semantic MediaWiki SMW::Store::BeforeDataUpdateComplete hook.
 	 * This won't get called unless Semantic MediaWiki is installed.
 	 * If the comment has not been added to the database yet, which is indicated
 	 * by a null associated page id, this function will return early, but it
@@ -82,7 +82,7 @@ class SMWHooks {
 	 * @return bool true to continue
 	 * @throws ConfigException
 	 */
-	public function onSMWStore__updateDataBefore( Store $store, SemanticData $semanticData ) {
+	public function onSMW__Store__BeforeDataUpdateComplete( Store $store, SemanticData $semanticData ) {
 		$subject = $semanticData->getSubject();
 		if ( !$subject || !$subject->getTitle() || $subject->getTitle()->getNamespace() !== NS_COMMENTSTREAMS ) {
 			return true;
