@@ -102,6 +102,7 @@ class CommentSerializerTest extends \MediaWikiIntegrationTestCase {
 	 */
 	public function testSerializationTempAuthor() {
 		$this->enableAutoCreateTempUser();
+		$this->setGroupPermissions( '*', 'cs-comment', true );
 		$tempUser = $this->getServiceContainer()->getTempUserCreator()
 			->create( null, new FauxRequest() )->getUser();
 		/** @var ICommentStreamsStore $store */
