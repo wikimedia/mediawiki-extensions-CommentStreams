@@ -5,12 +5,15 @@ namespace MediaWiki\Extension\CommentStreams\Tests;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Extension\CommentStreams\CommentSerializer;
 use MediaWiki\Extension\CommentStreams\ICommentStreamsStore;
+use MediaWiki\Request\FauxRequest;
+use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
 
 /**
  * @covers \MediaWiki\Extension\CommentStreams\CommentSerializer
  * @group Database
  */
 class CommentSerializerTest extends \MediaWikiIntegrationTestCase {
+	use TempUserTestTrait;
 
 	/** @var array */
 	protected array $pageData;
@@ -91,5 +94,26 @@ class CommentSerializerTest extends \MediaWikiIntegrationTestCase {
 			'modified' => null,
 
 		], $serializedReply );
+	}
+
+	/**
+	 * @covers \MediaWiki\Extension\CommentStreams\CommentSerializer::serializeComment
+	 * @covers \MediaWiki\Extension\CommentStreams\CommentSerializer::getDisplayNameFromUser
+	 */
+	public function testSerializationTempAuthor() {
+		$this->enableAutoCreateTempUser();
+		$tempUser = $this->getServiceContainer()->getTempUserCreator()
+			->create( null, new FauxRequest() )->getUser();
+		/** @var ICommentStreamsStore $store */
+		$store = $this->getServiceContainer()->getService( 'CommentStreamsStore' );
+		$comment = $store->insertComment( $tempUser, 'Foo', $this->pageData['id'], 'Bar', null );
+
+		/** @var CommentSerializer $serializer */
+		$serializer = $this->getServiceContainer()->getService( 'CommentStreamsSerializer' );
+		$serializedComment = $serializer->serializeComment( $comment, RequestContext::getMain() );
+
+		$this->assertSame( $tempUser->getName(), $serializedComment['username'] );
+		$this->assertStringContainsString( 'mw-tempuserlink', $serializedComment['userdisplayname'] );
+		$this->assertSame( $tempUser->getName(), $serializer->getDisplayNameFromUser( $tempUser, false ) );
 	}
 }

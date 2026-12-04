@@ -151,6 +151,7 @@
 				"commentstreams-buttontooltip-cancel",
 				"commentstreams-dialog-delete-message",
 				"commentstreams-dialog-anonymous-message",
+				"commentstreams-dialog-tempaccount-message",
 				"commentstreams-dialog-buttontext-ok",
 				"commentstreams-dialog-buttontext-cancel",
 				"commentstreams-dialog-buttontext-yes",
@@ -206,7 +207,9 @@
 				"CommentStreamsStore",
 				"CommentStreamsNotifierInterface",
 				"CommentStreamsLogFactory",
-				"WikiPageFactory"
+				"WikiPageFactory",
+				"TempUserCreator",
+				"AuthManager"
 			]
 		},
 		"cspostreply": {
@@ -215,7 +218,9 @@
 				"CommentStreamsStore",
 				"CommentStreamsNotifierInterface",
 				"CommentStreamsLogFactory",
-				"WikiPageFactory"
+				"WikiPageFactory",
+				"TempUserCreator",
+				"AuthManager"
 			]
 		},
 		"csquerycomment": {

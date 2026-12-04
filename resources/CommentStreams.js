@@ -28,6 +28,8 @@ const CommentStreams = ( function () {
 			const env = {
 				username: username,
 				isLoggedIn: username !== null,
+				isNamed: config.isNamed,
+				willCreateTempAccount: config.willCreateTempAccount,
 				associatedPageId: config.associatedPageId,
 				canComment: config.canComment,
 				moderatorEdit: config.moderatorEdit,

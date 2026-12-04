@@ -44,7 +44,7 @@ class ApiCSUnwatch extends ApiCSCommentBase {
 	 * @throws ApiUsageException
 	 */
 	protected function executeBody(): ?array {
-		if ( $this->getUser()->isAnon() ) {
+		if ( !$this->getUser()->isNamed() ) {
 			$this->dieWithError( 'commentstreams-api-error-unwatch-notloggedin' );
 		}
 

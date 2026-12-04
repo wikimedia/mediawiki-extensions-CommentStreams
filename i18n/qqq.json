@@ -119,6 +119,7 @@
 	"commentstreams-buttontooltip-cancel": "User interface button text.\n{{Identical|Cancel}}",
 	"commentstreams-dialog-delete-message": "User interface dialog message.",
 	"commentstreams-dialog-anonymous-message": "User interface dialog message.",
+	"commentstreams-dialog-tempaccount-message": "User interface dialog message shown to a user who is not logged in before they post a comment, when posting will create a temporary account.",
 	"commentstreams-dialog-buttontext-ok": "User interface dialog button text.\n{{Identical|OK}}",
 	"commentstreams-dialog-buttontext-cancel": "User interface dialog button text.\n{{Identical|Cancel}}",
 	"commentstreams-dialog-buttontext-yes": "User interface dialog button text.\n{{Identical|Yes}}",

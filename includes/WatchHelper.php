@@ -20,6 +20,10 @@ class WatchHelper {
 	 * @return bool true for OK, false for error
 	 */
 	public function watch( AbstractComment $comment, UserIdentity $user ): bool {
+		// Core does not give anonymous users or temporary accounts a watchlist
+		if ( !$this->userFactory->newFromUserIdentity( $user )->isNamed() ) {
+			return false;
+		}
 		if ( $this->isWatching( $comment, $user, DB_PRIMARY ) ) {
 			return true;
 		}

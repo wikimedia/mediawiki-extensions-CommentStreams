@@ -167,6 +167,12 @@ class CommentSerializer {
 				'class' => 'cs-comment-author-anonymous'
 			], wfMessage( 'commentstreams-author-anonymous' ) );
 		}
+		if ( $this->userFactory->newFromUserIdentity( $user )->isTemp() ) {
+			// Temporary accounts have no user page, real name or profile properties
+			return $linked
+				? $this->linkRenderer->makeUserLink( $user, RequestContext::getMain() )
+				: $user->getName();
+		}
 		$userpage = Title::makeTitle( NS_USER, $user->getName() );
 		$displayname = '';
 
