@@ -25,6 +25,9 @@ class ApiCSTempUserTest extends ApiTestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		$this->overrideConfigValue( 'CommentStreamsEnableVoting', true );
+		// CommentStreams grants cs-comment wherever the wiki grants edit, so a wiki where
+		// anonymous users can't edit denies it to anonymous and temporary users
+		$this->setGroupPermissions( '*', 'cs-comment', true );
 		$this->pageId = $this->insertPage( 'DummyPage', 'Dummy content' )['id'];
 	}
 
