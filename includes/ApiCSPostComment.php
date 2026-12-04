@@ -24,11 +24,14 @@ namespace MediaWiki\Extension\CommentStreams;
 use MediaWiki\Api\ApiBase;
 use MediaWiki\Api\ApiMain;
 use MediaWiki\Api\ApiUsageException;
+use MediaWiki\Auth\AuthManager;
 use MediaWiki\Extension\CommentStreams\Log\CommentStreamsLogFactory;
 use MediaWiki\Page\WikiPageFactory;
+use MediaWiki\User\TempUser\TempUserCreator;
 use Wikimedia\ParamValidator\ParamValidator;
 
 class ApiCSPostComment extends ApiBase {
+	use ApiCSTempUserTrait;
 
 	/**
 	 * @param ApiMain $main main module
@@ -37,6 +40,8 @@ class ApiCSPostComment extends ApiBase {
 	 * @param NotifierInterface $notifier
 	 * @param CommentStreamsLogFactory $logFactory
 	 * @param WikiPageFactory $wikiPageFactory
+	 * @param TempUserCreator $tempUserCreator
+	 * @param AuthManager $authManager
 	 */
 	public function __construct(
 		ApiMain $main,
@@ -44,7 +49,9 @@ class ApiCSPostComment extends ApiBase {
 		private readonly ICommentStreamsStore $commentStreamsStore,
 		private readonly NotifierInterface $notifier,
 		private readonly CommentStreamsLogFactory $logFactory,
-		private readonly WikiPageFactory $wikiPageFactory
+		private readonly WikiPageFactory $wikiPageFactory,
+		private readonly TempUserCreator $tempUserCreator,
+		private readonly AuthManager $authManager
 	) {
 		parent::__construct( $main, $action );
 	}
@@ -68,8 +75,9 @@ class ApiCSPostComment extends ApiBase {
 		if ( $associatedPage === null || !$associatedPage->getTitle()->exists() ) {
 			$this->dieWithError( 'commentstreams-api-error-post-associatedpagedoesnotexist' );
 		} else {
+			$user = $this->getPostingUser( $this->tempUserCreator, $this->authManager );
 			$comment = $this->commentStreamsStore->insertComment(
-				$this->getUser(),
+				$user,
 				$wikitext,
 				$associatedId,
 				$commentTitle,
@@ -79,14 +87,15 @@ class ApiCSPostComment extends ApiBase {
 			if ( !$comment ) {
 				$this->dieWithError( 'commentstreams-api-error-post' );
 			} else {
-				$this->logFactory->logCommentAction( 'comment-create-v2', $this->getUser(), $comment );
+				$this->logFactory->logCommentAction( 'comment-create-v2', $user, $comment );
 
 				$this->getResult()->addValue( null, $this->getModuleName(), $comment->getId() );
+				$this->addTempUserResult();
 
 				$this->notifier->sendCommentNotifications(
 					$comment,
 					$associatedPage,
-					$this->getUser(),
+					$user,
 					$commentTitle
 				);
 			}
@@ -114,7 +123,7 @@ class ApiCSPostComment extends ApiBase {
 				ParamValidator::PARAM_TYPE => 'string',
 				ParamValidator::PARAM_REQUIRED => false
 			]
-		];
+		] + $this->getCreateTempUserParams();
 	}
 
 	/**

@@ -302,7 +302,7 @@ module.exports = ( function () {
 		$votingSpan.append( this.upButton.$element );
 		$votingSpan.append( this.downButton.$element );
 
-		if ( this.env.isLoggedIn ) {
+		if ( this.env.isNamed ) {
 			this.upButton.onClick = function () {
 				self.vote( $votingSpan, commentData.id, true,
 					commentData.created_timestamp );

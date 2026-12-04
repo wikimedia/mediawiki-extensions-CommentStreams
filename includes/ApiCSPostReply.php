@@ -24,11 +24,14 @@ namespace MediaWiki\Extension\CommentStreams;
 use MediaWiki\Api\ApiBase;
 use MediaWiki\Api\ApiMain;
 use MediaWiki\Api\ApiUsageException;
+use MediaWiki\Auth\AuthManager;
 use MediaWiki\Extension\CommentStreams\Log\CommentStreamsLogFactory;
 use MediaWiki\Page\WikiPageFactory;
+use MediaWiki\User\TempUser\TempUserCreator;
 use Wikimedia\ParamValidator\ParamValidator;
 
 class ApiCSPostReply extends ApiBase {
+	use ApiCSTempUserTrait;
 
 	/**
 	 * @param ApiMain $main main module
@@ -37,6 +40,8 @@ class ApiCSPostReply extends ApiBase {
 	 * @param NotifierInterface $notifier
 	 * @param CommentStreamsLogFactory $logFactory
 	 * @param WikiPageFactory $wikiPageFactory
+	 * @param TempUserCreator $tempUserCreator
+	 * @param AuthManager $authManager
 	 */
 	public function __construct(
 		ApiMain $main,
@@ -44,7 +49,9 @@ class ApiCSPostReply extends ApiBase {
 		private readonly ICommentStreamsStore $commentStreamsStore,
 		private readonly NotifierInterface $notifier,
 		private readonly CommentStreamsLogFactory $logFactory,
-		private readonly WikiPageFactory $wikiPageFactory
+		private readonly WikiPageFactory $wikiPageFactory,
+		private readonly TempUserCreator $tempUserCreator,
+		private readonly AuthManager $authManager
 	) {
 		parent::__construct( $main, $action );
 	}
@@ -70,8 +77,9 @@ class ApiCSPostReply extends ApiBase {
 			if ( !$associatedPage ) {
 				$this->dieWithError( 'commentstreams-api-error-post-parentpagedoesnotexist' );
 			} else {
+				$user = $this->getPostingUser( $this->tempUserCreator, $this->authManager );
 				$reply = $this->commentStreamsStore->insertReply(
-					$this->getUser(),
+					$user,
 					$wikitext,
 					$parentComment
 				);
@@ -80,15 +88,16 @@ class ApiCSPostReply extends ApiBase {
 					$this->dieWithError( 'commentstreams-api-error-post' );
 				} else {
 					if ( $reply->getAssociatedPage() ) {
-						$this->logFactory->logReplyAction( 'reply-create-v2', $this->getUser(), $reply );
+						$this->logFactory->logReplyAction( 'reply-create-v2', $user, $reply );
 					}
 
 					$this->getResult()->addValue( null, $this->getModuleName(), $reply->getId() );
+					$this->addTempUserResult();
 
 					$this->notifier->sendReplyNotifications(
 						$reply,
 						$this->wikiPageFactory->newFromTitle( $associatedPage ),
-						$this->getUser(),
+						$user,
 						$parentComment
 
 					);
@@ -110,7 +119,7 @@ class ApiCSPostReply extends ApiBase {
 				ParamValidator::PARAM_TYPE => 'integer',
 				ParamValidator::PARAM_REQUIRED => true
 			]
-		];
+		] + $this->getCreateTempUserParams();
 	}
 
 	/**

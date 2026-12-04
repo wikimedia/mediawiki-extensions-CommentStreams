@@ -115,6 +115,7 @@
 	"commentstreams-buttontooltip-cancel": "cancel",
 	"commentstreams-dialog-delete-message": "Are you sure you want to delete this comment?",
 	"commentstreams-dialog-anonymous-message": "You are not logged in. If you proceed to save this comment, your IP address will be recorded, and you will not be able to edit or delete this comment.",
+	"commentstreams-dialog-tempaccount-message": "You are not logged in. If you proceed to save this comment, a temporary account will be created for you.",
 	"commentstreams-dialog-buttontext-ok": "OK",
 	"commentstreams-dialog-buttontext-cancel": "Cancel",
 	"commentstreams-dialog-buttontext-yes": "Yes",

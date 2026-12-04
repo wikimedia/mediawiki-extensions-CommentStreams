@@ -237,7 +237,9 @@ module.exports = ( function () {
 		if ( this.env.isLoggedIn ) {
 			self.postComment2( parentCommentId );
 		} else {
-			const messageText = mw.msg( 'commentstreams-dialog-anonymous-message' );
+			const messageText = this.env.willCreateTempAccount ?
+				mw.msg( 'commentstreams-dialog-tempaccount-message' ) :
+				mw.msg( 'commentstreams-dialog-anonymous-message' );
 			const okText = mw.msg( 'commentstreams-dialog-buttontext-ok' );
 			const cancelText = mw.msg( 'commentstreams-dialog-buttontext-cancel' );
 			const dialog = new OO.ui.MessageDialog();

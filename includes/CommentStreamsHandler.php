@@ -36,6 +36,8 @@ use MediaWiki\Permissions\PermissionManager;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Title\NamespaceInfo;
 use MediaWiki\Title\Title;
+use MediaWiki\User\TempUser\TempUserConfig;
+use MediaWiki\User\User;
 use Throwable;
 
 class CommentStreamsHandler {
@@ -90,6 +92,7 @@ class CommentStreamsHandler {
 	 * @param PermissionManager $permissionManager
 	 * @param CommentSerializer $commentSerializer
 	 * @param NamespaceInfo $namespaceInfo
+	 * @param TempUserConfig $tempUserConfig
 	 */
 	public function __construct(
 		ServiceOptions $options,
@@ -97,7 +100,8 @@ class CommentStreamsHandler {
 		NotifierInterface $notifier,
 		PermissionManager $permissionManager,
 		CommentSerializer $commentSerializer,
-		NamespaceInfo $namespaceInfo
+		NamespaceInfo $namespaceInfo,
+		private readonly TempUserConfig $tempUserConfig
 	) {
 		$options->assertRequiredOptions( self::CONSTRUCTOR_OPTIONS );
 		$this->exportCommentsAutomatically = $options->get( 'CommentStreamsExportCommentsAutomatically' );
@@ -318,28 +322,25 @@ class CommentStreamsHandler {
 			$initiallyCollapsed = in_array( $output->getTitle()->getNamespace(), $initiallyCollapsedNamespaces );
 		}
 
-		$canComment = true;
-		if ( !$this->permissionManager->userHasRight( $output->getUser(), 'cs-comment' ) ) {
-			$canComment = false;
-		}
+		$user = $output->getUser();
 		$historyHandler = $this->commentStreamsStore->getHistoryHandler();
 
 		$enableVisualEditor = $config->get( 'CommentStreamsEnableVisualEditor' )
 			&& ExtensionRegistry::getInstance()->isLoaded( 'VEForAll' );
 
 		$commentStreamsParams = [
-			'canComment' => $canComment,
-			'moderatorEdit' => $this->permissionManager->userHasRight( $output->getUser(), 'cs-moderator-edit' ),
-			'moderatorDelete' => $this->permissionManager->userHasRight(
-				$output->getUser(), 'cs-moderator-delete'
-			),
+			'canComment' => $this->canComment( $user ),
+			'willCreateTempAccount' => $this->tempUserConfig->shouldAutoCreate( $user, 'edit' ),
+			'isNamed' => $user->isNamed(),
+			'moderatorEdit' => $this->permissionManager->userHasRight( $user, 'cs-moderator-edit' ),
+			'moderatorDelete' => $this->permissionManager->userHasRight( $user, 'cs-moderator-delete' ),
 			'moderatorFastDelete' => $config->get( 'CommentStreamsModeratorFastDelete' ) ? 1 : 0,
 			'showLabels' => $config->get( 'CommentStreamsShowLabels' ) ? 1 : 0,
 			'newestStreamsOnTop' => $config->get( 'CommentStreamsNewestStreamsOnTop' ) ? 1 : 0,
 			'initiallyCollapsed' => $initiallyCollapsed,
 			'enableVoting' => $config->get( 'CommentStreamsEnableVoting' ) ? 1 : 0,
 			'enableVisualEditor' => $enableVisualEditor ? 1 : 0,
-			'enableWatchlist' => $this->notifier->isLoaded() ? 1 : 0,
+			'enableWatchlist' => $this->notifier->isLoaded() && $user->isNamed() ? 1 : 0,
 			'comments' => $comments,
 			'historyHandler' => $historyHandler ? json_encode( $historyHandler ) : null,
 			'associatedPage' => $showFor->getPrefixedDBkey(),
@@ -350,6 +351,20 @@ class CommentStreamsHandler {
 		if ( $enableVisualEditor ) {
 			$output->addModules( 'ext.veforall.main' );
 		}
+	}
+
+	/**
+	 * @param User $user
+	 * @return bool whether the user can post comments
+	 */
+	private function canComment( User $user ): bool {
+		if ( !$this->permissionManager->userHasRight( $user, 'cs-comment' ) ) {
+			return false;
+		}
+		// Core does not save edits by IP address when temporary accounts are enabled
+		return $user->isRegistered()
+			|| !$this->tempUserConfig->isEnabled()
+			|| $this->tempUserConfig->shouldAutoCreate( $user, 'edit' );
 	}
 
 	/**

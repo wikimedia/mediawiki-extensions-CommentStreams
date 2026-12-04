@@ -92,6 +92,29 @@ module.exports = ( function () {
 			} );
 	};
 
+	/**
+	 * After a post that created a temporary account, reload the page so that it
+	 * picks up the new user and CSRF token, or follow the login redirect if a
+	 * TempUserCreatedRedirect hook set one.
+	 *
+	 * @param {Object} postData API response
+	 * @param {number} entityId ID of the new comment or reply
+	 * @return {boolean} whether the page is being reloaded
+	 */
+	Querier.prototype.handleTempUserCreated = function ( postData, entityId ) {
+		// The legacy API format sends true as an empty string
+		if ( postData.tempusercreated === undefined ) {
+			return false;
+		}
+		if ( postData.tempusercreatedredirect ) {
+			window.location.href = postData.tempusercreatedredirect;
+		} else {
+			window.location.hash = 'cs-comment-' + entityId;
+			window.location.reload();
+		}
+		return true;
+	};
+
 	Querier.prototype.postComment = function (
 		commenttitle,
 		wikitext,
@@ -105,6 +128,7 @@ module.exports = ( function () {
 			wikitext: wikitext,
 			associatedid: associatedid,
 			commenttitle: commenttitle,
+			returnto: mw.config.get( 'wgPageName' ),
 			token: mw.user.tokens.get( 'csrfToken' )
 		};
 		if ( commentblockname !== null ) {
@@ -115,6 +139,9 @@ module.exports = ( function () {
 			.done( ( postData ) => {
 				if ( postData.cspostcomment === undefined ) {
 					self.reportError( 'invalid', reply );
+				}
+				if ( self.handleTempUserCreated( postData, postData.cspostcomment ) ) {
+					return;
 				}
 				self.queryComment( postData.cspostcomment, reply );
 			} )
@@ -133,6 +160,7 @@ module.exports = ( function () {
 			action: 'cspostreply',
 			parentid: parentid,
 			wikitext: wikitext,
+			returnto: mw.config.get( 'wgPageName' ),
 			token: mw.user.tokens.get( 'csrfToken' )
 		};
 		new mw.Api()
@@ -140,6 +168,9 @@ module.exports = ( function () {
 			.done( ( postData ) => {
 				if ( postData.cspostreply === undefined ) {
 					self.reportError( 'invalid', reply );
+				}
+				if ( self.handleTempUserCreated( postData, postData.cspostreply ) ) {
+					return;
 				}
 				self.queryReply( postData.cspostreply, reply );
 			} )
@@ -241,7 +272,7 @@ module.exports = ( function () {
 		// syntax errors during development, or conflicting extensions, they could happen.
 		// Since there is no other good way of debugging them, they will be displayed.
 			reply( {
-				error: error.error[ '*' ]
+				error: error.error.info || error.error[ '*' ]
 			} );
 		}
 	};

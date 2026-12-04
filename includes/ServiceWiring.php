@@ -44,7 +44,8 @@ return [
 				$services->getService( 'CommentStreamsNotifierInterface' ),
 				$services->getPermissionManager(),
 				$services->getService( 'CommentStreamsSerializer' ),
-				$services->getNamespaceInfo()
+				$services->getNamespaceInfo(),
+				$services->getTempUserConfig()
 			);
 		},
 	'CommentStreamsLogFactory' =>
