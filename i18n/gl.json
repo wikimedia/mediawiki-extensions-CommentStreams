@@ -117,6 +117,7 @@
 	"commentstreams-buttontooltip-cancel": "cancelar",
 	"commentstreams-dialog-delete-message": "Queres eliminar este comentario?",
 	"commentstreams-dialog-anonymous-message": "Non iniciaches sesión. Se gardas este comentario, rexistrarase o teu enderezo IP e non poderás editalo nin eliminalo.",
+	"commentstreams-dialog-tempaccount-message": "Non iniciaches sesión. Se gardas este comentario, crearáseche unha conta temporal.",
 	"commentstreams-dialog-buttontext-ok": "Aceptar",
 	"commentstreams-dialog-buttontext-cancel": "Cancelar",
 	"commentstreams-dialog-buttontext-yes": "Si",

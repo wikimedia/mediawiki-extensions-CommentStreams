@@ -127,6 +127,7 @@
 	"commentstreams-buttontooltip-cancel": "取消",
 	"commentstreams-dialog-delete-message": "您确定要删除此评论吗？",
 	"commentstreams-dialog-anonymous-message": "您尚未登录。如果您继续保存该评论，您的IP地址将被记录，并且您将无法编辑或删除该评论。",
+	"commentstreams-dialog-tempaccount-message": "您尚未登录。如果您继续保存此评论，将会为您创建临时账号。",
 	"commentstreams-dialog-buttontext-ok": "确定",
 	"commentstreams-dialog-buttontext-cancel": "取消",
 	"commentstreams-dialog-buttontext-yes": "是",

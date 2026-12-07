@@ -106,6 +106,7 @@
 	"commentstreams-buttontooltip-cancel": "prekliči",
 	"commentstreams-dialog-delete-message": "Ali res želite izbrisati ta komentar?",
 	"commentstreams-dialog-anonymous-message": "Niste prijavljeni. Če nadaljujete s shranjevanjem tega komentarja, se bo zabeležil vaš IP-naslov in tega komentarja ne boste mogli urediti ali izbrisati.",
+	"commentstreams-dialog-tempaccount-message": "Niste prijavljeni. Če boste shranili ta komentar, bo za vas ustvarjen začasen račun.",
 	"commentstreams-dialog-buttontext-ok": "V redu",
 	"commentstreams-dialog-buttontext-cancel": "Prekliči",
 	"commentstreams-dialog-buttontext-yes": "Da",
