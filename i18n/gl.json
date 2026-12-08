@@ -189,5 +189,6 @@
 	"commentstreams-event-new-comment-reply": "{{GENDER:$1|respondeu un comentario}} na páxina «$2»",
 	"commentstreams-event-new-comment-reply-desc": "Responder a un comentario",
 	"commentstreams-event-new-comment-desc-label": "Comentar nunha páxina",
-	"commentstreams-event-new-comment-reply-desc-label": "Outro usuario respondeu a un comentario que o usuario creou ou que está a vixiar"
+	"commentstreams-event-new-comment-reply-desc-label": "Outro usuario respondeu a un comentario que o usuario creou ou que está a vixiar",
+	"commentstreams-dialog-tempaccount-message": "Non iniciaches sesión. Se gardas este comentario, crearáseche unha conta temporal."
 }

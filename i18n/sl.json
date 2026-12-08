@@ -151,5 +151,6 @@
 	"logentry-commentstreams-reply-delete": "$1 je {{GENDER:$2|izbrisal|izbrisala|izbrisal_a}} odgovor $3",
 	"logentry-commentstreams-reply-moderator-delete": "{{GENDER:$2|(moderator) $1 je izbrisal|(moderatorka) $1 je izbrisal|(moderator_ka) $1 je izbrisal_a}} odgovor $3",
 	"commentstreams-ve-conversion-error": "Napaka pri pretvorbi med vikibesedilom in HTML za Vizualni urejevalnik",
-	"commentstreams-history-actor": "Avtor"
+	"commentstreams-history-actor": "Avtor",
+	"commentstreams-dialog-tempaccount-message": "Niste prijavljeni. Če boste shranili ta komentar, bo za vas ustvarjen začasen račun."
 }

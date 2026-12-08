@@ -199,5 +199,6 @@
 	"commentstreams-event-new-comment-reply": "在 $2 {{GENDER:$1|回复了一条评论}}",
 	"commentstreams-event-new-comment-reply-desc": "回复评论",
 	"commentstreams-event-new-comment-desc-label": "在页面上评论",
-	"commentstreams-event-new-comment-reply-desc-label": "另一位用户回复了该用户创建或正在关注的评论"
+	"commentstreams-event-new-comment-reply-desc-label": "另一位用户回复了该用户创建或正在关注的评论",
+	"commentstreams-dialog-tempaccount-message": "您尚未登录。如果您继续保存此评论，将会为您创建临时账号。"
 }
