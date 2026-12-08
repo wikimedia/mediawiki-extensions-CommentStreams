@@ -189,5 +189,6 @@
 	"logentry-commentstreams-comment-delete-v2": "$1 {{GENDER:$2|eliminou}} o comentario «$5» en «$3»",
 	"logentry-commentstreams-comment-moderator-delete-v2": "$1 {{GENDER:$2|(moderador)|(moderadora)}} eliminou o comentario «$5» en «$3»",
 	"logentry-commentstreams-reply-delete-v2": "$1 {{GENDER:$2|eliminou}} unha resposta a «[[$4|$5]]» en «$3»",
-	"logentry-commentstreams-reply-moderator-delete-v2": "$1 {{GENDER:$2|(moderador)|(moderadora)}} eliminou unha resposta a «[[$4|$5]]» en «$3»"
+	"logentry-commentstreams-reply-moderator-delete-v2": "$1 {{GENDER:$2|(moderador)|(moderadora)}} eliminou unha resposta a «[[$4|$5]]» en «$3»",
+	"commentstreams-dialog-tempaccount-message": "Non iniciaches sesión. Se gardas este comentario, crearáseche unha conta temporal."
 }

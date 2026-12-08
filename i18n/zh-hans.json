@@ -199,5 +199,6 @@
 	"logentry-commentstreams-comment-delete-v2": "$1{{GENDER:$2|已删除}}在$3上的评论：''$5''",
 	"logentry-commentstreams-comment-moderator-delete-v2": "$1（版主）{{GENDER:$2|已删除}}在$3上的评论：''$5''",
 	"logentry-commentstreams-reply-delete-v2": "$1在$3上{{GENDER:$2|删除了}}回复：[[$4|$5]]",
-	"logentry-commentstreams-reply-moderator-delete-v2": "$1（版主）在$3上{{GENDER:$2|删除了}}回复：[[$4|$5]]"
+	"logentry-commentstreams-reply-moderator-delete-v2": "$1（版主）在$3上{{GENDER:$2|删除了}}回复：[[$4|$5]]",
+	"commentstreams-dialog-tempaccount-message": "您尚未登录。如果您继续保存此评论，将会为您创建临时账号。"
 }

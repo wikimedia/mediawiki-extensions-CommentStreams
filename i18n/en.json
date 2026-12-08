@@ -184,5 +184,6 @@
 	"logentry-commentstreams-comment-delete-v2": "$1 {{GENDER:$2|deleted}} comment ''$5'' on $3",
 	"logentry-commentstreams-comment-moderator-delete-v2": "$1 {{GENDER:$2|(moderator) deleted}} comment ''$5'' on $3",
 	"logentry-commentstreams-reply-delete-v2": "$1 {{GENDER:$2|deleted}} a reply to [[$4|$5]] on $3",
-	"logentry-commentstreams-reply-moderator-delete-v2": "$1 {{GENDER:$2|(moderator) deleted}} a reply to [[$4|$5]] on $3"
+	"logentry-commentstreams-reply-moderator-delete-v2": "$1 {{GENDER:$2|(moderator) deleted}} a reply to [[$4|$5]] on $3",
+	"commentstreams-dialog-tempaccount-message": "You are not logged in. If you proceed to save this comment, a temporary account will be created for you."
 }

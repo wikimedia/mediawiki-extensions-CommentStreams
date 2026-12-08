@@ -188,5 +188,6 @@
 	"logentry-commentstreams-comment-delete-v2": "{{Logentry|[[Special:Log/commentstreams]]}}\nAdditional parameters:\n$5 - The title of the comment",
 	"logentry-commentstreams-comment-moderator-delete-v2": "{{Logentry|[[Special:Log/commentstreams]]}}\nAdditional parameters:\n$5 - The title of the comment",
 	"logentry-commentstreams-reply-delete-v2": "{{Logentry|[[Special:Log/commentstreams]]}}\nAdditional parameters:\n$4 - The name of the page with a fragment pointing to the comment\n$5 - The title of the comment",
-	"logentry-commentstreams-reply-moderator-delete-v2": "{{Logentry|[[Special:Log/commentstreams]]}}\nAdditional parameters:\n$4 - The name of the page with a fragment pointing to the comment\n$5 - The title of the comment"
+	"logentry-commentstreams-reply-moderator-delete-v2": "{{Logentry|[[Special:Log/commentstreams]]}}\nAdditional parameters:\n$4 - The name of the page with a fragment pointing to the comment\n$5 - The title of the comment",
+	"commentstreams-dialog-tempaccount-message": "User interface dialog message shown to a user who is not logged in before they post a comment, when posting will create a temporary account."
 }
