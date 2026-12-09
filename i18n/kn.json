@@ -5,10 +5,10 @@
 			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
 		]
 	},
-	"commentstreams-buttontooltip-delete": "ಅಳಿಸು",
 	"commentstreams-author-anonymous": "ಅನಾಮಧೇಯ",
-	"commentstreams-dialog-buttontext-yes": "ಹೌದು",
-	"commentstreams-dialog-buttontext-no": "ಇಲ್ಲ",
+	"commentstreams-buttontooltip-delete": "ಅಳಿಸು",
 	"commentstreams-buttontooltip-cancel": "ರದ್ದುಮಾಡಿ",
-	"commentstreams-dialog-buttontext-cancel": "ರದ್ದುಮಾಡಿ"
+	"commentstreams-dialog-buttontext-cancel": "ರದ್ದುಮಾಡಿ",
+	"commentstreams-dialog-buttontext-yes": "ಹೌದು",
+	"commentstreams-dialog-buttontext-no": "ಇಲ್ಲ"
 }

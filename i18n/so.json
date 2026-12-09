@@ -4,7 +4,7 @@
 			"AhmedG612"
 		]
 	},
+	"commentstreams-dialog-tempaccount-message": "Ma aadan soo gelin. Haddii aad sii waddo kaydinta faalladan, akoon ku-meel-gaar ah ayaa laguu samayn doonaa.",
 	"logentry-commentstreams-comment-create-v2": "$1 {{GENDER:$2|wuxuu sameeyay}} faallo [[$4|$5]] oo ku saabsan $3",
-	"logentry-commentstreams-reply-edit-v2": "$1 {{GENDER:$2|wuxuu wax ka beddelay}} [[$6|jawaab]] ku saabsan [[$4|$5]] ee $3",
-	"commentstreams-dialog-tempaccount-message": "Ma aadan soo gelin. Haddii aad sii waddo kaydinta faalladan, akoon ku-meel-gaar ah ayaa laguu samayn doonaa."
+	"logentry-commentstreams-reply-edit-v2": "$1 {{GENDER:$2|wuxuu wax ka beddelay}} [[$6|jawaab]] ku saabsan [[$4|$5]] ee $3"
 }
