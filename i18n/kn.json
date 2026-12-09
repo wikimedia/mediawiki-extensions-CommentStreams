@@ -8,5 +8,7 @@
 	"commentstreams-author-anonymous": "ಅನಾಮಧೇಯ",
 	"commentstreams-buttontooltip-delete": "ಅಳಿಸು",
 	"commentstreams-dialog-buttontext-yes": "ಹೌದು",
-	"commentstreams-dialog-buttontext-no": "ಇಲ್ಲ"
+	"commentstreams-dialog-buttontext-no": "ಇಲ್ಲ",
+	"commentstreams-buttontooltip-cancel": "ರದ್ದುಮಾಡಿ",
+	"commentstreams-dialog-buttontext-cancel": "ರದ್ದುಮಾಡಿ"
 }
