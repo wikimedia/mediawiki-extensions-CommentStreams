@@ -115,6 +115,7 @@
 	"commentstreams-buttontooltip-cancel": "откажи",
 	"commentstreams-dialog-delete-message": "Дали сте сигурни дека сакате да го избришете коментаров?",
 	"commentstreams-dialog-anonymous-message": "Не сте најавени. Ако продолжите со зачувување на коментаров, ќе се заведе вашата IP-адреса и нема да можете да го измените или избришете истиот.",
+	"commentstreams-dialog-tempaccount-message": "Не сте најавени. Ако го зачувате коментарот сега, ќе ви биде направена привремена сметка.",
 	"commentstreams-dialog-buttontext-ok": "ОК",
 	"commentstreams-dialog-buttontext-cancel": "Откажи",
 	"commentstreams-dialog-buttontext-yes": "Да",
