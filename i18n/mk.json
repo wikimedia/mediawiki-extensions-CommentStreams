@@ -184,5 +184,6 @@
 	"commentstreams-link-copied": "Врската е ставена во меѓускладот",
 	"commentstreams-event-new-comment-desc": "Нов коментар",
 	"commentstreams-event-new-comment": "{{GENDER:$1|додаде нов коментар}} на страницата $2",
-	"commentstreams-event-new-comment-desc-label": "Коментар на страница"
+	"commentstreams-event-new-comment-desc-label": "Коментар на страница",
+	"commentstreams-dialog-tempaccount-message": "Не сте најавени. Ако го зачувате коментарот сега, ќе ви биде направена привремена сметка."
 }

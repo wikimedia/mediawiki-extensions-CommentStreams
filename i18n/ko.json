@@ -185,5 +185,6 @@
 	"commentstreams-link-copied": "링크가 클립보드에 복사되었습니다",
 	"commentstreams-event-new-comment-desc": "새 댓글",
 	"commentstreams-event-new-comment": "$2 문서에서 {{GENDER:$1|새로운 댓글을 추가함}}",
-	"commentstreams-event-new-comment-desc-label": "문서에 댓글 추가됨"
+	"commentstreams-event-new-comment-desc-label": "문서에 댓글 추가됨",
+	"commentstreams-dialog-tempaccount-message": "로그인되어 있지 않습니다. 이 댓글을 저장하면 임시 계정이 생성됩니다."
 }
