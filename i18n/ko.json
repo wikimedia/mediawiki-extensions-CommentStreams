@@ -185,5 +185,6 @@
 	"logentry-commentstreams-comment-delete-v2": "$1님이 $3 문서에서 ''$5'' 댓글을 {{GENDER:$2|삭제했습니다}}",
 	"logentry-commentstreams-comment-moderator-delete-v2": "$1님(조정자)이 $3 문서에서 ''$5'' 댓글을 {{GENDER:$2|삭제했습니다}}",
 	"logentry-commentstreams-reply-delete-v2": "$1님이 $3 문서에서 [[$4|$5]] 답글을 {{GENDER:$2|삭제했습니다}}",
-	"logentry-commentstreams-reply-moderator-delete-v2": "$1님(조정자)이 $3 문서에서 [[$4|$5]] 답글을 {{GENDER:$2|삭제했습니다}}"
+	"logentry-commentstreams-reply-moderator-delete-v2": "$1님(조정자)이 $3 문서에서 [[$4|$5]] 답글을 {{GENDER:$2|삭제했습니다}}",
+	"commentstreams-dialog-tempaccount-message": "로그인되어 있지 않습니다. 이 댓글을 저장하면 임시 계정이 생성됩니다."
 }
