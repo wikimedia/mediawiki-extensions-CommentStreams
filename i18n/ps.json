@@ -51,5 +51,14 @@
 	"commentstreams-button-cancel": "ناگارل",
 	"commentstreams-link-copied": "تړونی ټينگدړې ته ولمېسل شو",
 	"commentstreams-event-new-comment-desc": "نوې څرگندونه",
-	"commentstreams-event-new-comment": "په $2 مخ کې {{GENDER:$1|يوه څرگندونه ورگډه کړه}}"
+	"commentstreams-event-new-comment": "په $2 مخ کې {{GENDER:$1|يوه څرگندونه ورگډه کړه}}",
+	"apihelp-csquerycomment-pageid-example": "په ويکي‌ليک کې د مخ پېژند ۳ تپوس څرگندونه",
+	"apihelp-csquerycomment-title-example": "ويکي‌ليک ۳ کې: د مخ سرليک څرگندونې‌بهانگونو سره د تپوس څرگندونه",
+	"apihelp-csdeletecomment-summary": "څرگندونه ړنگه کړئ. همدارنگه د مخ پېژند يا سرليک بايد ورکړل شي.",
+	"apihelp-csdeletecomment-param-entityid": "څرگندونه يا د ځواب پېژند",
+	"apihelp-csdeletecomment-param-title": "د مخ سرليک چې د ړنگولو لپاره څرگندونه لري",
+	"apihelp-csdeletecomment-pageid-example": "د مخ پېژند ۳ سره څرگندونه ړنگه کړئ",
+	"commentstreams-api-error-delete-haschildren": "هغه څرگندونه چې ځوابونه لري، ړنگېدی نشي. مهرباني وکړئ مخ تاند کړئ؛ ترڅو د هم‌مهاله شوې څرگندونې بهانگ وگورئ.",
+	"commentstreams-no-comment_id": "دننه‌نۍ تېروتنه: د څرگندونې_پېژند ونه موندل شو",
+	"commentstreams-event-new-comment-desc-label": "په مخ څرگندونه وکړئ"
 }
