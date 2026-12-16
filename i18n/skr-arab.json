@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"commentstreams-author-anonymous": "گمنام",
@@ -26,8 +27,10 @@
 	"notification-link-label-commentstreams-comment-on-watched-page": "رائے ݙیکھو",
 	"notification-link-label-commentstreams-reply-on-watched-page": "جواب ݙیکھو",
 	"notification-link-label-commentstreams-reply-to-watched-comment": "جواب ݙیکھو",
+	"commentstreams-history-title": "تبصرہ تاریخ",
 	"commentstreams-ui-close": "بند کرو",
 	"commentstreams-history-timestamp": "ویلا",
 	"commentstreams-history-actor": "مصنف",
+	"commentstreams-history-text": "تبصرہ",
 	"commentstreams-event-new-comment-desc": "نواں تبصرہ"
 }
