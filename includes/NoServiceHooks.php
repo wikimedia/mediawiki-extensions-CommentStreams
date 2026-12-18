@@ -53,11 +53,35 @@ class NoServiceHooks implements
 		$updater->addExtensionTable( 'cs_associated_pages', $dir . '/cs_associated_pages.sql' );
 
 		if ( $updater->fieldExists( 'cs_watchlist', 'cst_wl_page_id' ) ) {
+			$this->replaceLegacyIndex( $updater, $dir, 'cs_watchlist', 'cst_wl_page_id', 'cst_wl_index' );
 			$updater->modifyExtensionTable( 'cs_watchlist', $dir . '/cs_watchlist_comment_id_patch.sql' );
 		}
 		if ( $updater->fieldExists( 'cs_votes', 'cst_v_page_id' ) ) {
+			$this->replaceLegacyIndex( $updater, $dir, 'cs_votes', 'cst_v_page_id', 'cst_v_index' );
 			$updater->modifyExtensionTable( 'cs_votes', $dir . '/cs_votes_comment_id_patch.sql' );
 		}
 		$updater->addPostDatabaseUpdateMaintenance( \MigrateToAbstractSchema::class );
+	}
+
+	/**
+	 * Tables created before the abstract schema (September 2021) have a
+	 * non-unique index that MySQL named after its first column: page_id, or
+	 * cst_wl_page_id / cst_v_page_id once that column was renamed. The
+	 * comment_id patches drop the index by its current name, so give these
+	 * tables that index first.
+	 *
+	 * @param DatabaseUpdater $updater database updater
+	 * @param string $dir directory holding this database type's SQL files
+	 * @param string $table table to update
+	 * @param string $column first column of the index, which named it
+	 * @param string $index name of the index the abstract schema creates
+	 */
+	private function replaceLegacyIndex( $updater, $dir, $table, $column, $index ) {
+		if ( $updater->getDB()->getType() !== 'mysql' ) {
+			return;
+		}
+		$updater->dropExtensionIndex( $table, 'page_id', "$dir/{$table}_drop_page_id_index.sql" );
+		$updater->dropExtensionIndex( $table, $column, "$dir/{$table}_drop_{$column}_index.sql" );
+		$updater->addExtensionIndex( $table, $index, "$dir/{$table}_add_{$index}.sql" );
 	}
 }
