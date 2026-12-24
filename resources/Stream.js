@@ -42,8 +42,6 @@ module.exports = ( function () {
 		this.replyMenus = [];
 		this.collapsed = false;
 
-		this.$targetComment = null;
-
 		this.createStream( commentData );
 	}
 
@@ -249,10 +247,10 @@ module.exports = ( function () {
 		}
 
 		const id = 'cs-comment-' + commentData.id;
+		$comment.attr( 'id', id );
 
 		if ( this.env.targetComment === id ) {
 			$comment.addClass( 'cs-target-comment' );
-			this.$targetComment = $comment;
 		}
 
 		$comment.append( [ $commentHeader, $commentBody, $commentFooter ] );
@@ -1176,12 +1174,6 @@ module.exports = ( function () {
 				flags: 'primary'
 			} ]
 		} );
-	};
-
-	Stream.prototype.maybeScrollToTarget = function () {
-		if ( this.$targetComment ) {
-			this.controller.scrollToElement( this.$targetComment );
-		}
 	};
 
 	return Stream;
